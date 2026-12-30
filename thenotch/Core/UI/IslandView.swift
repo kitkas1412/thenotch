@@ -130,18 +130,18 @@ struct IslandView: View {
     }
 
     /// Wings left and right of the notch; the middle stays clear for it.
-    /// Content sits snug against the notch so both wings read as one piece
-    /// of information (HIG Live Activities › Compact presentation), with
-    /// equal padding on every side (`IslandState.compactPadding`).
+    /// Each wing's content sits at its outer edge, so both outer margins are
+    /// `IslandState.compactPadding` however wide the content is. This trades
+    /// the HIG's "snug to the camera" for symmetry (`DESIGN.md`).
     private func compactContent(_ module: any IslandModule) -> some View {
         let contentSize = CGSize(width: module.compactContentWidth, height: IslandStyle.Size.compactContent)
         return HStack(spacing: 0) {
             module.compactLeading()
-                .frame(width: contentSize.width, height: contentSize.height, alignment: .trailing)
+                .frame(width: contentSize.width, height: contentSize.height, alignment: .leading)
                 .padding(state.compactPadding)
             Spacer(minLength: state.notchSize.width)
             module.compactTrailing()
-                .frame(width: contentSize.width, height: contentSize.height, alignment: .leading)
+                .frame(width: contentSize.width, height: contentSize.height, alignment: .trailing)
                 .padding(state.compactPadding)
         }
         .frame(height: state.notchSize.height)

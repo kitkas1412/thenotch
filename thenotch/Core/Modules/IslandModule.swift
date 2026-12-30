@@ -58,7 +58,7 @@ protocol IslandModule: AnyObject {
 
     /// Width of the widest compact wing's content (leading or trailing),
     /// at most `IslandStyle.Size.compactContent` tall. Content narrower
-    /// than this sits snug against the notch.
+    /// than this sits at the wing's outer edge.
     var compactContentWidth: CGFloat { get }
 
     /// Title of the module's tab (also its tooltip).

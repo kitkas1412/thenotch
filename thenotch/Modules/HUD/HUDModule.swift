@@ -215,7 +215,7 @@ final class HUDModel {
 
 // MARK: - Views
 
-/// Left wing: what's changing, next to the notch.
+/// Left wing: what's changing, at the island's outer edge.
 private struct HUDSymbol: View {
     var model: HUDModel
 
@@ -223,8 +223,8 @@ private struct HUDSymbol: View {
         Image(systemName: model.symbol)
             .font(.islandSymbol(.compact, weight: .semibold))
             .foregroundStyle(.primary)
-            // Symbols differ in width; keep it still next to the notch.
-            .frame(width: IslandStyle.Size.compactContent, height: IslandStyle.Size.compactContent)
+            // Symbols differ in width; keep the glyph's leading edge still.
+            .frame(width: IslandStyle.Size.compactContent, height: IslandStyle.Size.compactContent, alignment: .leading)
             .accessibilityHidden(true)
     }
 }
