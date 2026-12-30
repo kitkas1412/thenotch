@@ -6,6 +6,12 @@ All notable changes to thenotch are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-30
+
+### Fixed
+
+- The island's compact view is now symmetric: the icon on the left and the value on the right sit at the same distance from the island's outer edges, for example when you plug in the charger or change the volume.
+
 ## [0.10.0] - 2026-11-15
 
 ### Added
@@ -164,7 +170,8 @@ First public release (MVP).
 - Not notarized (no paid Apple Developer ID yet): macOS asks you to allow the app once, and may ask for Automation permission again after an update.
 - Now Playing supports only Spotify and Apple Music (not browsers or other players).
 
-[Unreleased]: https://github.com/kitkas1412/thenotch/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/kitkas1412/thenotch/compare/v0.10.1...HEAD
+[0.10.1]: https://github.com/kitkas1412/thenotch/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/kitkas1412/thenotch/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/kitkas1412/thenotch/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/kitkas1412/thenotch/compare/v0.7.0...v0.8.0
