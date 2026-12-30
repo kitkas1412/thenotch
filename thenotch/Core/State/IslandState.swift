@@ -157,8 +157,8 @@ final class IslandState {
 
     /// Equal padding in the compact island: wing content is
     /// `IslandStyle.Size.compactContent` tall, centered in the notch's
-    /// height, and has that same padding on its other sides — toward the
-    /// notch and toward the island's outer edge.
+    /// height, and has that same padding toward the island's outer edge,
+    /// and at least that much toward the notch.
     var compactPadding: CGFloat {
         max(0, (notchSize.height - IslandStyle.Size.compactContent) / 2)
     }

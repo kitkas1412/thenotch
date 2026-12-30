@@ -297,8 +297,6 @@ private struct ClaudeCompactSymbol: View {
             .foregroundStyle(model.waitingState != nil ? AnyShapeStyle(IslandSignal.attention) : AnyShapeStyle(.primary))
             .symbolEffect(.pulse, isActive: isWorking && !reduceMotion && allowsAmbientAnimation)
             .accessibilityHidden(true)
-            // Fill the wing and sit at its outer edge (padding = compactPadding).
-            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

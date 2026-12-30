@@ -9,7 +9,7 @@ The code lives in `thenotch/Core/UI/DesignSystem/` (tokens) and `thenotch/Core/U
 1. **Glanceable.** "Use large, heavier-weight text — a medium weight or higher" (HIG Live Activities › Ensure text is easy to read). Nothing smaller than 11 pt.
 2. **Black, like the notch.** The island renders under a forced dark color scheme. "In rare cases, consider using only a dark appearance in the interface" (HIG Dark Mode › Best practices). Live Activities in the Dynamic Island do the same.
 3. **One color, one meaning.** "Avoid using the same color to mean different things" (HIG Color › Best practices). White carries the content. A few system colors carry status. The artwork brings its own color.
-4. **Snug and concentric.** Compact content hugs the notch. Rounded shapes near the edge share the island's corner center (HIG Live Activities › Use consistent margins and concentric placement).
+4. **Symmetric and concentric.** Compact content sits at each wing's outer edge, so both outer margins match. Rounded shapes near the edge share the island's corner center (HIG Live Activities › Use consistent margins and concentric placement).
 5. **Motion is optional.** The island springs open, and only fades under Reduce Motion. Nothing important is said by motion alone.
 
 ## Color — `IslandColors.swift`
@@ -124,9 +124,9 @@ Content sits the same `content` margin (24 pt) from the island's **visible** edg
 
 The same principle applies at a smaller scale.
 
-- **Padding.** Wing content is `compactContent` (20 pt) tall and centered in the notch's height. That leaves `IslandState.compactPadding` = (notch height − 20) / 2, which is 6 pt under a 32 pt notch. The content gets this padding on every side: top, bottom, toward the island's outer edge, and toward the notch.
+- **Padding.** Wing content is `compactContent` (20 pt) tall and centered in the notch's height. That leaves `IslandState.compactPadding` = (notch height − 20) / 2, which is 6 pt under a 32 pt notch. The content gets this padding above, below and toward the island's outer edge; toward the notch it gets at least this much.
 - **Wing width.** The width follows the module rather than a fixed value: `compactContentWidth` (default 20; Battery 40 for "100%") plus the padding on both sides. The agents' run time grows with its digits ("m:ss", "mm:ss", "h:mm:ss"): 30, 38 or 51 pt (`compactElapsedShort/Medium/Long`), changed by one sleeping task at 10 min and 1 h.
-- **Snug toward the notch.** Both wings share one width so the island stays centered on the notch. Content narrower than that width, such as "30%" in the battery wing, sits snug against the notch ("don't add padding between content and the TrueDepth camera", HIG Live Activities › Compact presentation); the slack goes to the outer side. Exception: in the AI Agents wing the symbol sits at the outer edge (padding equal to the bottom padding) while the elapsed time stays snug to the notch on the other side.
+- **Outer edges.** Both wings share one width so the island stays centered on the notch. The leading content starts at the left wing's outer edge and the trailing content ends at the right wing's outer edge, so both outer margins equal `compactPadding` (glyph side bearings aside) however wide each side is, such as a bolt opposite "82%". Content narrower than the wing leaves its slack toward the notch. This deliberately departs from the HIG's advice to keep compact content snug to the camera ("don't add padding between content and the TrueDepth camera", HIG Live Activities › Compact presentation) in favor of equal outer margins. A glyph whose width changes, such as the speaker, keeps its leading edge still.
 - **Corners.** With wings, the bottom corners are concentric with the content: `Radius.small` (5) + padding (6) = 11. The bare notch keeps `Radius.compact` (8).
 
 Measured on a rendered island (32 pt notch): Now Playing's artwork frame sits 6 pt from the top, the bottom, the outer edge and the notch.
@@ -154,7 +154,7 @@ Measured on rendered islands (32 pt notch, with a 12 pt margin; the layout scale
 | `compactContent` | 20 | Height of wing content (and width of square content like artwork); sets the compact padding |
 | `compactElapsedShort` / `Medium` / `Long` | 30 / 38 / 51 | Wing content width for a run time "m:ss" / "mm:ss" / "h:mm:ss" (measured, rounded up) |
 | `artwork` | 64 | Player artwork; also the leading column width (battery glyph) |
-| `hudLevel` | 64 | The volume and brightness level bar in the trailing wing (the leading wing shows the symbol, against the notch) |
+| `hudLevel` | 64 | The volume and brightness level bar in the trailing wing (the leading wing shows the symbol, at the island's outer edge) |
 | `thumbnail` | 44 | Shelf file preview |
 | `stackThumbnail` | 88 | A file in the shelf's stack (the stack is 104, for the files fanned out behind) |
 | `tileLabelWidth` | 68 | Shelf file name, two lines |
@@ -211,7 +211,7 @@ The content transition is opacity plus a 0.9 scale from the top. Under Reduce Mo
 ## Checklist for a new module
 
 - [ ] Uses only tokens: no literal sizes, opacities, radii or colors in views.
-- [ ] Compact wings use `islandCompact` and `islandSymbol(.compact, weight: .semibold)`, fit in 20 pt of height, report their `compactContentWidth`, and read as one piece of information.
+- [ ] Compact wings use `islandCompact` and `islandSymbol(.compact, weight: .semibold)`, fit in 20 pt of height, report their `compactContentWidth`, leave alignment to `IslandView` (each side at its outer edge), and read as one piece of information.
 - [ ] Expanded content uses `.islandContentMargins()`, and `expandedContentHeight` fits it.
 - [ ] Every control is ≥ 28 pt and every icon-only control has a `Label`/`help` text.
 - [ ] Status color comes from `IslandSignal` and always has a shape or a word beside it.
